@@ -59,8 +59,7 @@ flutter build apk --release \
   --dart-define=FIREBASE_STORAGE_BUCKET=<project>.appspot.com \
   --dart-define=LICENSE_HASH=<hash> \
   --dart-define=LICENSE_SALT=barberos_salt_v1 \
-  --dart-define=MP_PUBLIC_KEY=<mp_key> \
-  --dart-define=MP_ACCESS_TOKEN=<mp_token>
+  --dart-define=MP_PUBLIC_KEY=<mp_key>
 ```
 
 APK: `build/app/outputs/flutter-apk/app-release.apk`
@@ -93,5 +92,5 @@ Substitua `assets/images/logo.png` por PNG 512×512px antes do build.
 | LICENSE_HASH | Sim | SHA-256(chave+salt) |
 | LICENSE_SALT | Não | Salt (padrão: barberos_salt_v1) |
 | MP_PUBLIC_KEY | Não | Mercado Pago public key |
-| MP_ACCESS_TOKEN | Não | Mercado Pago access token |
+| MP Access Token | **Nunca no APK** | Configure somente nas Cloud Functions/Secret Manager para processar webhooks |
 | PRIMARY_COLOR | Não | Cor ARGB hex (ex: FF4A4AFF) |

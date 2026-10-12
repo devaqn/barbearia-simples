@@ -52,5 +52,4 @@ abstract class AppConstants {
 
   // MP
   static const String mpPublicKey = String.fromEnvironment('MP_PUBLIC_KEY');
-  static const String mpAccessToken = String.fromEnvironment('MP_ACCESS_TOKEN');
 }

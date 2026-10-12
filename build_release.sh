@@ -10,7 +10,6 @@ set -e
 #   export LICENSE_HASH=xxx          # sha256(key + salt)
 #   export LICENSE_SALT=xxx
 #   export MP_PUBLIC_KEY=xxx
-#   export MP_ACCESS_TOKEN=xxx
 #   bash build_release.sh
 
 echo "==> Running flutter analyze..."
@@ -28,7 +27,6 @@ DEFINES=(
   "--dart-define=LICENSE_HASH=${LICENSE_HASH}"
   "--dart-define=LICENSE_SALT=${LICENSE_SALT}"
   "--dart-define=MP_PUBLIC_KEY=${MP_PUBLIC_KEY}"
-  "--dart-define=MP_ACCESS_TOKEN=${MP_ACCESS_TOKEN}"
 )
 
 echo "==> Building Android APK (release)..."

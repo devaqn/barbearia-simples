@@ -35,7 +35,13 @@ service cloud.firestore {
       match /usuarios/{userId} {
         allow read: if isInShop(shopId);
         allow create: if isAdmin(shopId) || isBootstrapAdmin(shopId);
-        allow update: if isAdmin(shopId) || request.auth.uid == userId;
+        // A member may maintain only its device notification token. Allowing a
+        // user to update the whole document would let it promote itself to admin
+        // or reactivate a revoked account.
+        allow update: if isAdmin(shopId) || (
+          request.auth.uid == userId
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['fcm_token'])
+        );
         allow delete: if isAdmin(shopId);
       }
 

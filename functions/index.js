@@ -23,8 +23,8 @@ function validateMpSignature(req) {
 
   const secret = functions.config().mercadopago?.webhook_secret;
   if (!secret) {
-    console.warn("mercadopago.webhook_secret not configured - skipping signature validation");
-    return true; // allow in dev when secret is not set
+    console.error("mercadopago.webhook_secret not configured - rejecting webhook");
+    return false;
   }
 
   // Parse x-signature: "ts=...,v1=..."
@@ -46,7 +46,9 @@ function validateMpSignature(req) {
   hmac.update(manifest);
   const generated = hmac.digest("hex");
 
-  return generated === v1;
+  const expected = Buffer.from(generated, "utf8");
+  const received = Buffer.from(v1, "utf8");
+  return expected.length === received.length && crypto.timingSafeEqual(expected, received);
 }
 
 /**
