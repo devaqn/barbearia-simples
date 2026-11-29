@@ -38,15 +38,6 @@ class _BookingScreenState extends State<BookingScreen> {
   DateTime _selectedDate = DateTime.now();
   DateTime? _selectedTime;
 
-  static const _stepTitles = [
-    'Escolha o Servico',
-    'Escolha o Profissional',
-    'Escolha a Data',
-    'Escolha o Horario',
-    'Seus Dados',
-    'Confirmacao',
-  ];
-
   @override
   void initState() {
     super.initState();

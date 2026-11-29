@@ -6,6 +6,14 @@ import '../../utils/app_routes.dart';
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
 
+  static const _storageKey = 'onboarding_completed';
+
+  static Future<bool> isCompleted() async {
+    const storage = FlutterSecureStorage();
+    final value = await storage.read(key: _storageKey);
+    return value != null && value.isNotEmpty;
+  }
+
   @override
   State<OnboardingScreen> createState() => _OnboardingScreenState();
 }
@@ -13,8 +21,6 @@ class OnboardingScreen extends StatefulWidget {
 class _OnboardingScreenState extends State<OnboardingScreen> {
   final _controller = PageController();
   int _currentPage = 0;
-
-  static const _storageKey = 'onboarding_completed';
 
   final _pages = const <_OnboardingPage>[
     _OnboardingPage(
@@ -56,16 +62,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   Future<void> _complete() async {
     const storage = FlutterSecureStorage();
-    await storage.write(key: _storageKey, value: DateTime.now().toIso8601String());
+    await storage.write(key: OnboardingScreen._storageKey, value: DateTime.now().toIso8601String());
     if (mounted) {
       Navigator.pushReplacementNamed(context, AppRoutes.login);
     }
-  }
-
-  static Future<bool> isCompleted() async {
-    const storage = FlutterSecureStorage();
-    final value = await storage.read(key: _storageKey);
-    return value != null && value.isNotEmpty;
   }
 
   @override

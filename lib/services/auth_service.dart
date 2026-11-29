@@ -60,7 +60,7 @@ class AuthService {
           email: cleanEmail,
           password: password,
         );
-        return _getUserRecord(cred.user!.uid);
+        return await _getUserRecord(cred.user!.uid);
       } on FirebaseAuthException catch (e) {
         throw ServiceException(_mapAuthError(e.code));
       }
