@@ -24,7 +24,8 @@ jobs:
         run: flutter pub get
 
       - name: Analyze
-        run: flutter analyze
+        # Avisos de nível "info" (APIs depreciadas, estilo) aparecem no log, mas não quebram o build.
+        run: flutter analyze --no-fatal-infos
 
       - name: Run tests
         run: flutter test

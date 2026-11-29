@@ -6,12 +6,19 @@ import '../../utils/app_routes.dart';
 class TermosScreen extends StatefulWidget {
   const TermosScreen({super.key});
 
+  static const _storageKey = 'termos_aceitos_em';
+
+  static Future<bool> foiAceito() async {
+    const storage = FlutterSecureStorage();
+    final value = await storage.read(key: _storageKey);
+    return value != null && value.isNotEmpty;
+  }
+
   @override
   State<TermosScreen> createState() => _TermosScreenState();
 }
 
 class _TermosScreenState extends State<TermosScreen> {
-  static const _storageKey = 'termos_aceitos_em';
   bool _viewOnly = false;
 
   @override
@@ -25,18 +32,12 @@ class _TermosScreenState extends State<TermosScreen> {
 
   Future<void> _aceitar() async {
     const storage = FlutterSecureStorage();
-    await storage.write(key: _storageKey, value: DateTime.now().toIso8601String());
+    await storage.write(key: TermosScreen._storageKey, value: DateTime.now().toIso8601String());
     if (mounted) Navigator.pop(context, true);
   }
 
   void _recusar() {
     Navigator.pop(context, false);
-  }
-
-  static Future<bool> foiAceito() async {
-    const storage = FlutterSecureStorage();
-    final value = await storage.read(key: _storageKey);
-    return value != null && value.isNotEmpty;
   }
 
   @override

@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import '../database/database_helper.dart';
 import '../models/avaliacao.dart';
 import 'connectivity_service.dart';
